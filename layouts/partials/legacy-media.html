@@ -1,0 +1,19 @@
+{{- /* GitHub Pages cannot redirect image embeds: publish real sanitized images.
+     Frozen paths: commit 0650045, theme 915294e8, production Hugo 0.124.0.
+     Missing catalog entries stay unpublished so takedowns also remove aliases. */ -}}
+{{- range $source, $thumbnail := hugo.Data.legacy_media -}}
+  {{- with index hugo.Data.media.files $source -}}
+    {{- $format := cond (eq (lower (path.Ext $source)) ".png") "png" "jpg" -}}
+    {{- $largest := index .variants (sub (len .variants) 1) -}}
+    {{- $image := resources.Get $largest.jpg -}}
+    {{- if eq $format "png" -}}{{- $image = $image.Process "png" -}}{{- end -}}
+    {{- $alias := resources.Copy $source $image -}}
+    {{- $published := $alias.RelPermalink -}}
+    {{- if $thumbnail -}}
+      {{- $smallest := index .variants 0 -}}
+      {{- $preview := (resources.Get $smallest.jpg).Resize (printf "300x %s" $format) -}}
+      {{- $alias := resources.Copy $thumbnail $preview -}}
+      {{- $published := $alias.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,8 @@
+{{ $event := index hugo.Data.events (partial "event-key.html" .) }}
+{{ if and $event (ge (time.AsTime $event.start) now) }}
+<div class="actions">
+{{ with .Params.registerLink }}<a class="btn btn-primary" data-register href="{{ . }}" rel="noopener">ثبت‌نام {{ partial "icon.html" "arrow-left" }}</a>{{ end }}
+<a class="btn" href="{{ printf "events/%s/calendar.ics" (partial "event-key.html" .) | relURL }}" download>{{ partial "icon.html" "calendar-plus" }} افزودن به تقویم</a>
+</div>
+{{ if $event.register_until }}<script>document.querySelectorAll("[data-register-until]").forEach(e=>{if(Date.now()>=Date.parse(e.dataset.registerUntil)){e.textContent="تموم شده";document.querySelectorAll("[data-register]").forEach(a=>a.remove())}})</script>{{ end }}
+{{ end }}

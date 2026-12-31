@@ -1,0 +1,48 @@
+/* Session 49. Dark is the site default; cream arrives from the centre (see cookie.js). */
+.skin-cookie{--curve:#6AA5F0;--guide:#6B5546;--logo:#3ECF8E;--b1:#262422;--b2:#32302D;--b3:#1E1D1C;--w:#5C554C;--l:#F0D1A2;--color-accent:#F0583A}
+.skin-cookie:not(.is-dark){color-scheme:light;--color-canvas:#FEFBF6;--color-surface:#F1E6D8;--color-text:#2A1A14;--color-text-2:#5C463C;--color-text-3:#7A6257;--color-line:#E3D5C5;--color-line-strong:#CDB8A4;--color-accent:#C93A1C;--color-on-accent:#FEFBF6;--curve:#0A57A8;--guide:#D9A875;--logo:#0B7350;--b1:#D9CEBF;--b2:#C6BAA9;--b3:#E5DCD0;--w:#FEFBF6;--l:#D9A264}
+.skin-cookie .wordmark .accent{color:var(--logo)}
+.skin-cookie a{transition:none}
+.skin-cookie .actions .btn{color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
+.skin-cookie .actions .btn:hover{opacity:.9}
+.skin-cookie h1 img{width:min(320px,80%)}
+.skin-cookie .page-header{position:relative}
+.skin-cookie .tagline{font-size:22px;line-height:1.6;color:var(--color-text)}
+.theme-toggle{position:absolute;left:0;top:-10px;padding:6px 0;border:0;background:none;direction:ltr}
+.track{position:relative;display:flex;align-items:center;justify-content:space-between;width:64px;height:32px;padding:0 8px;border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text-3);box-shadow:inset 0 0 0 1px var(--color-line-strong)}
+.track::before{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:var(--color-accent)}
+.track .icon{position:relative;width:16px;height:16px}
+.is-dark .track::before{left:35px}
+.skin-cookie:not(.is-dark) .track .icon:first-child,.is-dark .track .icon:last-child{color:var(--color-on-accent)}
+.theme-toggle:hover .track{box-shadow:inset 0 0 0 1px var(--color-accent)}
+.skin-cookie .poster img{border:1px solid var(--color-line)}
+.scene{display:block;width:100%;height:auto;overflow:hidden}
+.ba{fill:var(--b1)}.bb{fill:var(--b2)}.bc{fill:var(--b3)}
+.win path{stroke-width:8;stroke-dasharray:10 14;stroke:var(--w)}.win .l{stroke:var(--l)}
+.guide path{fill:none;stroke:var(--guide);stroke-width:2;stroke-dasharray:12 9}
+.axis path{fill:none;stroke:var(--color-accent);stroke-width:5}.axis .tip{fill:var(--color-accent);stroke:none}
+.curve{fill:none;stroke:var(--curve);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.node circle{fill:var(--color-canvas);stroke:var(--curve);stroke-width:5}
+.math{fill:var(--color-accent);font:italic 40px Georgia,'Times New Roman',serif}
+.hat{fill:none;stroke:var(--color-accent);stroke-width:3}
+.bite{fill:#000}.bite circle{opacity:0}.is-bitten .bite circle{opacity:1}
+.cookie-pop{position:fixed;right:24px;bottom:24px;z-index:5;width:min(380px,calc(100vw - 32px));padding:20px;display:flex;flex-direction:column;gap:16px;background:#FFFDF8;color:#2A1A14;border:2px solid #7A4222;border-radius:8px}
+.cookie-say{display:flex;align-items:center;gap:16px}
+.cookie-say>img{flex:none;width:auto;height:84px}
+.is-bitten .cookie-say>img{mask:radial-gradient(circle at 2% 22%,#0000 20px,#000 21px),radial-gradient(circle at 0 50%,#0000 18px,#000 19px);mask-composite:intersect}
+.cookie-say [role=status]{outline:0}
+.cookie-say p{font-size:14px;line-height:1.9;color:#5C463C}.cookie-say p:first-child{font-size:18px;font-weight:500;color:#2A1A14}
+.cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cookie-btns button{min-height:46px;border:0;border-radius:var(--radius-pill);font-size:14px;font-weight:500;background:#F0D1A2;color:#2A1A14}
+.cookie-btns [data-answer=yes]{background:#512F21;color:#FEFBF6}
+.cookie-pop :focus-visible{outline-color:#0A57A8}
+@media(max-width:879px){.scene{width:100vw;margin-inline:-16px;aspect-ratio:18/10}.cookie-pop{right:16px;bottom:16px;padding:14px;gap:12px}.cookie-say>img{height:64px}}
+@media(prefers-reduced-motion:no-preference){
+ .is-bitten .bite circle:nth-child(2){transition:opacity .05s .22s}
+ .is-bitten .bite circle:nth-child(3){transition:opacity .05s .44s}
+ .cookie-pop{animation:pop-in .35s ease-out}
+ ::view-transition-old(root){animation:none}
+ ::view-transition-new(root){animation:cream-in 1.2s cubic-bezier(.65,0,.2,1) both;mix-blend-mode:normal}
+}
+@keyframes cream-in{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75vmax at 50% 50%)}}
+@keyframes pop-in{from{opacity:0;transform:translateY(16px)}}

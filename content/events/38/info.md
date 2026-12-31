@@ -9,8 +9,8 @@ startTime: 18:00
 endTime: 20:30
 address: "خیابان غفاری، پارک علم و فناوری (دانشگاه آزاد قدیم)"
 registerLink: https://evand.com/events/birjandlug-38
-speakers: ["حمیدرضا گل نگری", "محمد زارغ مقدم", "محمد مهدی محمدی"]
-topics: [ "آشنایی با مفاهیم server+", "معرفی کتاب", "kubernates" ]
+speakers: ["حمیدرضا گل نگری", "محمد زارع مقدم", "محمد مهدی محمدی"]
+topics: [ "آشنایی با مفاهیم server+", "معرفی کتاب", "kubernetes" ]
 lat: 32.845253
 lng: 59.229300
 locations: [پارک علم و فناوری]
