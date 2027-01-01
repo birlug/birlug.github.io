@@ -1,0 +1,4 @@
+<footer class="community">
+<span class="meta">جامعه</span>
+<div class="community-links">{{ range .Site.Params.footer.items }}<a href="{{ .url }}">{{ .title }}</a>{{ end }}<a href="{{ "index.xml" | relURL }}" dir="ltr">RSS</a></div>
+</footer>

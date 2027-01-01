@@ -4,7 +4,7 @@ date: 2025-12-23T00:00:00.000Z
 layout: event
 type: event
 eventNumber: 45
-eventDate: 1404-09-04
+eventDate: 1404-10-04
 startTime: 16:00
 endTime: 18:00
 address: "خیابان غفاری، پارک علم و فناوری (دانشگاه آزاد قدیم)"

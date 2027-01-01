@@ -1,0 +1,9 @@
+{{- $image := index hugo.Data.media.files (printf "events/images/29/%s" .file) -}}
+{{- if not $image -}}{{- errorf "Museum photo missing from media catalog: %s" .file -}}{{- else -}}
+{{- $last := index $image.variants (sub (len $image.variants) 1) -}}
+<div class="image-container">
+<a href="{{ partial "media-url.html" (dict "site" .site "path" $last.jpg) }}" target="_blank" rel="noopener noreferrer">
+{{ partial "media-image.html" (dict "image" $image "site" .site "alt" .alt "sizes" "(max-width: 879px) 100vw, 480px") }}
+</a>
+</div>
+{{- end -}}
